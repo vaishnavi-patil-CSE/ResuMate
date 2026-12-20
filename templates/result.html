@@ -1,0 +1,1109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis | ResuMate AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f7f8fc;
+            color: #202b46;
+        }
+
+        nav {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #edf0f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 7%;
+        }
+
+        .logo {
+            color: #243b80;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #7964ed;
+        }
+
+        .nav-label {
+            color: #7560e9;
+            background: #f0edff;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto 70px;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            font-size: 13px;
+            color: #8993a7;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e9edf5;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(32,47,85,0.035);
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .score-card {
+            min-height: 190px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .score-card h3 {
+            font-size: 14px;
+            color: #7d879a;
+            margin-bottom: 18px;
+        }
+
+        .score-number {
+            font-size: 43px;
+            font-weight: 800;
+            color: #6d5be5;
+        }
+
+        .score-number small {
+            font-size: 17px;
+            color: #a0a8b8;
+        }
+
+        .score-track {
+            height: 8px;
+            background: #eeeff5;
+            border-radius: 20px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6955df, #9685ff);
+            border-radius: 20px;
+        }
+
+        .feedback {
+            display: inline-block;
+            width: fit-content;
+            background: #eaf8f0;
+            color: #20865a;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .ai-score {
+            color: #229b83;
+        }
+
+        .section {
+            margin-top: 22px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .section-title i {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0edff;
+            color: #7560e9;
+            border-radius: 9px;
+        }
+
+        .section-title h2 {
+            font-size: 17px;
+        }
+
+        .section-subtitle {
+            color: #929bad;
+            font-size: 12px;
+            margin: -9px 0 17px;
+            line-height: 1.6;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: #f0edff;
+            color: #6654ce;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .breakdown-row {
+            margin-bottom: 17px;
+        }
+
+        .breakdown-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #606d83;
+        }
+
+        .breakdown-track {
+            height: 7px;
+            background: #edf0f5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .breakdown-fill {
+            height: 100%;
+            background: #7965e9;
+            border-radius: 20px;
+        }
+
+        .status-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fc;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .good {
+            color: #23976b;
+            font-weight: 700;
+        }
+
+        .bad {
+            color: #df5656;
+            font-weight: 700;
+        }
+
+        .item {
+            padding: 17px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .item h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #303c57;
+        }
+
+        .item p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #7f899c;
+        }
+
+        .item small {
+            color: #7964df;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .text-list {
+            padding-left: 20px;
+        }
+
+        .text-list li {
+            font-size: 13px;
+            color: #69768b;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        /* Role analysis styles */
+
+        .role-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .role-tag {
+            display: inline-block;
+            background: #f0edff;
+            color: #6654ce;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .role-score-box {
+            background: #faf9ff;
+            border: 1px solid #ebe7ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .role-score-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: #7560e9;
+        }
+
+        .role-score-number small {
+            font-size: 15px;
+            color: #929bad;
+        }
+
+        .role-score-box p {
+            font-size: 12px;
+            color: #7f899c;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .role-progress {
+            height: 9px;
+            background: #e9e7f5;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .role-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7560e9, #a394ff);
+            border-radius: 20px;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .role-subcard {
+            background: #fafbfe;
+            border: 1px solid #edf0f5;
+            border-radius: 11px;
+            padding: 18px;
+        }
+
+        .role-subcard h3 {
+            font-size: 14px;
+            margin-bottom: 13px;
+            color: #303c57;
+        }
+
+        .role-subcard h3 i {
+            color: #7560e9;
+            margin-right: 7px;
+        }
+
+        .role-list {
+            padding-left: 19px;
+        }
+
+        .role-list li {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #69768b;
+            margin: 8px 0;
+        }
+
+        .matching-skill {
+            background: #eaf8f0;
+            color: #20865a;
+        }
+
+        .missing-skill {
+            background: #fff0f0;
+            color: #d64f4f;
+        }
+
+        .role-summary {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #69768b;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            text-decoration: none;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .primary-btn {
+            color: white;
+            background: #7560e9;
+        }
+
+        .secondary-btn {
+            color: #7560e9;
+            background: white;
+            border: 1px solid #dcd7fb;
+        }
+
+        footer {
+            background: white;
+            border-top: 1px solid #edf0f5;
+            text-align: center;
+            padding: 22px;
+            color: #9aa3b4;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .score-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .status-list,
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 5%;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">ResuMate<span>AI.</span></div>
+    <div class="nav-label">
+        <i class="fas fa-sparkles"></i> AI Analysis Report
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>Your Resume Analysis</h1>
+        <p>Here is your detailed resume evaluation and improvement report.</p>
+    </div>
+
+    <!-- General Score Cards -->
+
+    <div class="score-grid">
+
+        <div class="card score-card">
+            <h3><i class="fas fa-chart-pie"></i> Python ATS Score</h3>
+
+            <div class="score-number">
+                {{ score }}<small> / 100</small>
+            </div>
+
+            <div class="score-track">
+                <div class="score-fill"
+                     style="width: {{ [score|int, 100]|min }}%">
+                </div>
+            </div>
+
+            <span class="feedback">{{ feedback }}</span>
+        </div>
+
+        <div class="card score-card">
+            <h3><i class="fas fa-brain"></i> AI Resume Score</h3>
+
+            <div class="score-number ai-score">
+                {{ ai_score }}<small> / 100</small>
+            </div>
+
+            <div class="score-track">
+                <div class="score-fill"
+                     style="width: {{ [ai_score|int, 100]|min }}%; background:#36b99c;">
+                </div>
+            </div>
+
+            <p style="font-size:11px;color:#929bad;">
+                AI-based resume quality evaluation
+            </p>
+        </div>
+
+        <div class="card score-card">
+            <h3><i class="fas fa-clipboard-check"></i> Analysis Status</h3>
+
+            <div class="score-number" style="font-size:27px;color:#229b83;">
+                Completed
+            </div>
+
+            <p style="font-size:12px;color:#929bad;margin-top:13px;">
+                Your resume has been successfully analyzed.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Role-Based Analysis -->
+
+    {% if role_analysis %}
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-bullseye"></i>
+            <h2>Role-Based Resume Analysis</h2>
+        </div>
+
+        <div class="role-header">
+            <p class="section-subtitle" style="margin:0;">
+                Your resume has also been evaluated against your selected job role.
+            </p>
+
+            <span class="role-tag">
+                <i class="fas fa-briefcase"></i>
+                {{ role_analysis.target_role | default(target_role) }}
+            </span>
+        </div>
+
+        <!-- Role Match Score -->
+
+        <div class="role-score-box">
+
+            <h3 style="font-size:14px;color:#606d83;margin-bottom:12px;">
+                Role Suitability Score
+            </h3>
+
+            <div class="role-score-number">
+                {{ role_analysis.role_match_score | default(0) }}
+                <small>/ 100</small>
+            </div>
+
+            <div class="role-progress">
+                <div class="role-progress-fill"
+                     style="width: {{ [[role_analysis.role_match_score | default(0) | int, 100] | min, 0] | max }}%;">
+                </div>
+            </div>
+
+            <p>
+                {{ role_analysis.suitability | default('Review the report below to understand your role suitability.') }}
+            </p>
+
+        </div>
+
+        <!-- Role Summary -->
+
+        {% if role_analysis.role_summary %}
+
+        <div class="item">
+            <h3><i class="fas fa-file-lines" style="color:#7560e9;"></i> Role Analysis Summary</h3>
+            <p class="role-summary">
+                {{ role_analysis.role_summary }}
+            </p>
+        </div>
+
+        {% endif %}
+
+        <!-- Matching and Missing Skills -->
+
+        <div class="role-grid" style="margin-top:20px;">
+
+            <div class="role-subcard">
+
+                <h3>
+                    <i class="fas fa-circle-check"></i>
+                    Matching Skills
+                </h3>
+
+                <div class="skills">
+
+                    {% for skill in role_analysis.matching_skills | default([]) %}
+                        <span class="skill matching-skill">{{ skill }}</span>
+                    {% else %}
+                        <p style="font-size:12px;color:#929bad;">
+                            No matching skills identified.
+                        </p>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <div class="role-subcard">
+
+                <h3>
+                    <i class="fas fa-circle-exclamation"></i>
+                    Missing Skills for This Role
+                </h3>
+
+                <div class="skills">
+
+                    {% for skill in role_analysis.missing_skills | default([]) %}
+                        <span class="skill missing-skill">{{ skill }}</span>
+                    {% else %}
+                        <p style="font-size:12px;color:#929bad;">
+                            No missing role-specific skills identified.
+                        </p>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Relevant Projects and Experience -->
+
+        <div class="role-grid" style="margin-top:18px;">
+
+            <div class="role-subcard">
+
+                <h3>
+                    <i class="fas fa-laptop-code"></i>
+                    Relevant Projects
+                </h3>
+
+                <ul class="role-list">
+
+                    {% for project in role_analysis.relevant_projects | default([]) %}
+                        <li>{{ project }}</li>
+                    {% else %}
+                        <li>No directly relevant projects identified.</li>
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            <div class="role-subcard">
+
+                <h3>
+                    <i class="fas fa-briefcase"></i>
+                    Relevant Experience
+                </h3>
+
+                <ul class="role-list">
+
+                    {% for experience in role_analysis.relevant_experience | default([]) %}
+                        <li>{{ experience }}</li>
+                    {% else %}
+                        <li>No directly relevant experience identified.</li>
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- Role Strengths -->
+
+        <div class="role-subcard" style="margin-top:18px;">
+
+            <h3>
+                <i class="fas fa-star"></i>
+                Your Strengths for This Role
+            </h3>
+
+            <ul class="role-list">
+
+                {% for strength in role_analysis.strengths_for_role | default([]) %}
+                    <li>{{ strength }}</li>
+                {% else %}
+                    <li>No role-specific strengths identified.</li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- Role Improvement Suggestions -->
+
+        <div class="role-subcard" style="margin-top:18px;">
+
+            <h3>
+                <i class="fas fa-lightbulb"></i>
+                Role-Specific Improvement Suggestions
+            </h3>
+
+            <ul class="role-list">
+
+                {% for suggestion in role_analysis.improvement_suggestions | default([]) %}
+                    <li>{{ suggestion }}</li>
+                {% else %}
+                    <li>No additional role-specific suggestions available.</li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+        <!-- Learning Recommendations -->
+
+        <div class="role-subcard" style="margin-top:18px;">
+
+            <h3>
+                <i class="fas fa-book-open"></i>
+                Recommended Skills to Learn
+            </h3>
+
+            <ul class="role-list">
+
+                {% for recommendation in role_analysis.learning_recommendations | default([]) %}
+                    <li>{{ recommendation }}</li>
+                {% else %}
+                    <li>No additional learning recommendations available.</li>
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <!-- ATS Breakdown -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-chart-column"></i>
+            <h2>ATS Score Breakdown</h2>
+        </div>
+
+        {% for category, marks in score_breakdown.items() %}
+
+        {% set maximum = {
+            'Technical Skills': 20,
+            'Education': 15,
+            'Projects': 20,
+            'Experience': 20,
+            'Work Experience': 20,
+            'Contact Information': 10,
+            'Certifications': 5,
+            'Professional Summary': 10
+        }.get(category, 100) %}
+
+        <div class="breakdown-row">
+
+            <div class="breakdown-info">
+                <span>{{ category }}</span>
+                <strong>{{ marks }} / {{ maximum }}</strong>
+            </div>
+
+            <div class="breakdown-track">
+                <div class="breakdown-fill"
+                     style="width: {{ [[marks|float / maximum * 100, 100] | min, 0] | max if maximum else 0 }}%;">
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Detected Technical Skills -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-code"></i>
+            <h2>Detected Technical Skills</h2>
+        </div>
+
+        <div class="skills">
+
+            {% for skill in skills %}
+                <span class="skill">{{ skill }}</span>
+            {% else %}
+                <p>No technical skills detected.</p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- General Missing Skills -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-triangle-exclamation"></i>
+            <h2>
+                {% if role_analysis %}
+                    General Resume Skill Gaps
+                {% else %}
+                    Missing Skills
+                {% endif %}
+            </h2>
+        </div>
+
+        {% if missing %}
+
+            <ul class="text-list">
+                {% for skill in missing %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+
+        {% else %}
+
+            <p style="font-size:13px;color:#929bad;">
+                No separate missing skills were identified.
+                Review the improvement suggestions below.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Contact Information -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-address-card"></i>
+            <h2>ATS Contact Information Check</h2>
+        </div>
+
+        <div class="status-list">
+
+            <div class="status">
+                <span>Email Address</span>
+
+                {% if email_found %}
+                    <span class="good">
+                        <i class="fas fa-check-circle"></i> Found
+                    </span>
+                {% else %}
+                    <span class="bad">
+                        <i class="fas fa-times-circle"></i> Missing
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="status">
+                <span>Phone Number</span>
+
+                {% if phone_found %}
+                    <span class="good">
+                        <i class="fas fa-check-circle"></i> Found
+                    </span>
+                {% else %}
+                    <span class="bad">
+                        <i class="fas fa-times-circle"></i> Missing
+                    </span>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Education -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-graduation-cap"></i>
+            <h2>Education</h2>
+        </div>
+
+        {% for education in ai_analysis.education %}
+
+        <div class="item">
+
+            <h3>{{ education.degree | default('Education') }}</h3>
+
+            <small>
+                {{ education.institution | default('Institution not specified') }}
+            </small>
+
+            <p>
+                {{ education.duration | default(education.year | default(education.dates | default(''))) }}
+
+                {% if education.score is defined %}
+                    | {{ education.score }}
+                {% elif education.details is defined %}
+                    | {{ education.details }}
+                {% endif %}
+            </p>
+
+        </div>
+
+        {% else %}
+
+            <p>No education information found.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Work Experience -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-briefcase"></i>
+            <h2>Work Experience & Internships</h2>
+        </div>
+
+        {% for experience in ai_analysis.work_experience %}
+
+        <div class="item">
+
+            <h3>{{ experience.role | default('Experience') }}</h3>
+
+            <small>
+                {{ experience.company | default('Company not specified') }}
+                | {{ experience.duration | default('Duration not specified') }}
+            </small>
+
+            <p>
+                {{ experience.description | default(experience.responsibilities | default('')) }}
+            </p>
+
+        </div>
+
+        {% else %}
+
+            <p>No work experience found.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Projects -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-laptop-code"></i>
+            <h2>Projects</h2>
+        </div>
+
+        {% for project in ai_analysis.projects %}
+
+        <div class="item">
+
+            <h3>
+                {{ project.title | default(project.name | default('Project')) }}
+            </h3>
+
+            {% set technologies = project.tech_stack | default(project.technologies_used | default([])) %}
+
+            {% if technologies %}
+
+                <small>
+                    Technologies:
+
+                    {% if technologies is string %}
+                        {{ technologies }}
+                    {% else %}
+                        {{ technologies | join(', ') }}
+                    {% endif %}
+                </small>
+
+            {% endif %}
+
+            <p>{{ project.description | default('') }}</p>
+
+        </div>
+
+        {% else %}
+
+            <p>No projects found.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Soft Skills -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-people-group"></i>
+            <h2>Soft Skills</h2>
+        </div>
+
+        <div class="skills">
+
+            {% for skill in soft_skills %}
+                <span class="skill">{{ skill }}</span>
+            {% else %}
+                <p>No soft skills detected.</p>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- Resume Strengths -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-star"></i>
+            <h2>Resume Strengths</h2>
+        </div>
+
+        <ul class="text-list">
+
+            {% for strength in ai_analysis.strengths %}
+                <li>{{ strength }}</li>
+            {% else %}
+                <li>No strengths identified.</li>
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+    <!-- Missing Information -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-circle-exclamation"></i>
+            <h2>Missing Information</h2>
+        </div>
+
+        <ul class="text-list">
+
+            {% for item in missing_information %}
+                <li>{{ item }}</li>
+            {% else %}
+                <li>No missing information reported.</li>
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+    <!-- General AI Suggestions -->
+
+    <section class="card section">
+
+        <div class="section-title">
+            <i class="fas fa-lightbulb"></i>
+            <h2>AI Improvement Suggestions</h2>
+        </div>
+
+        <ul class="text-list">
+
+            {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+            {% else %}
+                <li>No suggestions available.</li>
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+    <!-- Action Buttons -->
+
+    <div class="action-buttons">
+
+        <a href="/" class="action-btn primary-btn">
+            <i class="fas fa-upload"></i>
+            Analyze Another Resume
+        </a>
+
+        <a href="/" class="action-btn secondary-btn">
+            <i class="fas fa-house"></i>
+            Back to Home
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 ResuMate AI. Smart Resume Analysis Platform.
+</footer>
+
+</body>
+</html>

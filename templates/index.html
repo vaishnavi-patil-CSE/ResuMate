@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResuMate AI | Smart Resume Analyzer</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f7f8fc;
+            color: #26314d;
+        }
+
+        .navbar {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #26314d;
+        }
+
+        .logo span {
+            color: #7560e9;
+        }
+
+        .nav-text {
+            color: #929bad;
+            font-size: 13px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #eeeaff;
+            color: #7560e9;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.3;
+            color: #26314d;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #7560e9;
+        }
+
+        .hero p {
+            color: #858da0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .main-container {
+            max-width: 850px;
+            margin: 20px auto 70px;
+            padding: 0 20px;
+        }
+
+        .upload-card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 40px rgba(35, 42, 70, 0.06);
+        }
+
+        .card-heading {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-description {
+            font-size: 12px;
+            color: #929bad;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .drop-area {
+            border: 2px dashed #d9d5f7;
+            background: #faf9ff;
+            border-radius: 13px;
+            padding: 38px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .drop-area:hover,
+        .drop-area.dragover {
+            border-color: #7560e9;
+            background: #f4f1ff;
+        }
+
+        .upload-icon {
+            font-size: 35px;
+            color: #7560e9;
+            margin-bottom: 15px;
+        }
+
+        .drop-area h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: #26314d;
+        }
+
+        .drop-area p {
+            font-size: 12px;
+            color: #929bad;
+            margin-bottom: 18px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            padding: 11px 22px;
+            background: #7560e9;
+            color: white;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .file-info {
+            display: none;
+            margin-top: 15px;
+            padding: 13px 15px;
+            background: #f5f3ff;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .file-name {
+            font-size: 12px;
+            color: #5142b8;
+            word-break: break-all;
+        }
+
+        .remove-file {
+            border: none;
+            background: none;
+            color: #e05252;
+            cursor: pointer;
+            font-size: 15px;
+            padding: 5px;
+        }
+
+        .role-input-group {
+            margin-top: 25px;
+        }
+
+        .role-input-group label {
+            display: block;
+            color: #26314d;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .role-input-group label span {
+            color: #929bad;
+            font-weight: 400;
+        }
+
+        .role-input-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dfe3ef;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: #26314d;
+            transition: 0.3s;
+        }
+
+        .role-input-group input:focus {
+            border-color: #7560e9;
+            box-shadow: 0 0 0 3px rgba(117, 96, 233, 0.1);
+        }
+
+        .role-input-group small {
+            display: block;
+            margin-top: 8px;
+            color: #929bad;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .analyze-btn {
+            width: 100%;
+            border: none;
+            background: #7560e9;
+            color: white;
+            padding: 16px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .analyze-btn:hover {
+            background: #604bd0;
+            transform: translateY(-2px);
+        }
+
+        .analyze-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            padding: 23px 18px;
+            border-radius: 13px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(35, 42, 70, 0.04);
+        }
+
+        .feature-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 14px;
+            border-radius: 11px;
+            background: #eeeaff;
+            color: #7560e9;
+            font-size: 18px;
+        }
+
+        .feature-card h3 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 11px;
+            color: #929bad;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #929bad;
+            font-size: 11px;
+        }
+
+        .error-message {
+            display: none;
+            color: #d64545;
+            background: #fff0f0;
+            border-radius: 7px;
+            padding: 11px;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .upload-card {
+                padding: 22px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">ResuMate<span>AI.</span></div>
+        <div class="nav-text">Smart Resume Analysis Platform</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-tag">
+            <i class="fas fa-wand-magic-sparkles"></i>
+            AI-POWERED RESUME ANALYZER
+        </div>
+
+        <h1>
+            Make Your Resume Ready<br>
+            for Your <span>Dream Job.</span>
+        </h1>
+
+        <p>
+            Analyze your resume, check your ATS score and discover
+            opportunities to improve your professional profile.
+        </p>
+
+    </section>
+
+    <!-- Main Section -->
+    <main class="main-container">
+
+        <div class="upload-card">
+
+            <h2 class="card-heading">Upload Your Resume</h2>
+
+            <p class="card-description">
+                Upload your resume in PDF format to receive an AI-powered
+                analysis and actionable feedback.
+            </p>
+
+            <!-- Upload Form -->
+            <form action="/" method="POST"
+                  enctype="multipart/form-data"
+                  id="uploadForm">
+
+                <!-- PDF Upload Area -->
+                <label for="resume" class="drop-area" id="dropArea">
+
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-arrow-up"></i>
+                    </div>
+
+                    <h3>Drag and drop your resume here</h3>
+
+                    <p>or browse files from your computer</p>
+
+                    <span class="browse-btn">
+                        <i class="fas fa-folder-open"></i>
+                        Browse PDF
+                    </span>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf,application/pdf"
+                    required
+                    hidden
+                >
+
+                <!-- Selected File Information -->
+                <div class="file-info" id="fileInfo">
+
+                    <span class="file-name" id="fileName"></span>
+
+                    <button
+                        type="button"
+                        class="remove-file"
+                        id="removeFile"
+                        title="Remove file"
+                    >
+                        <i class="fas fa-trash"></i>
+                    </button>
+
+                </div>
+
+                <!-- Optional Job Role -->
+                <div class="role-input-group">
+
+                    <label for="job_role">
+                        <i class="fas fa-briefcase"></i>
+                        Target Job Role <span>(Optional)</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="job_role"
+                        name="job_role"
+                        placeholder="e.g. Python Developer, Java Developer, Data Analyst"
+                        maxlength="100"
+                    >
+
+                    <small>
+                        Leave blank for general resume analysis.
+                        Enter a job role for personalized AI analysis.
+                    </small>
+
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message" id="errorMessage"></div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    class="analyze-btn"
+                    id="analyzeBtn"
+                >
+                    <i class="fas fa-magnifying-glass-chart"></i>
+                    Analyze My Resume
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Features -->
+        <section class="features">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+
+                <h3>ATS Score Analysis</h3>
+
+                <p>
+                    Check how well your resume is structured
+                    for Applicant Tracking Systems.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+
+                <h3>AI Skill Detection</h3>
+
+                <p>
+                    Identify your technical skills, projects,
+                    education and experience.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+
+                <h3>Smart Suggestions</h3>
+
+                <p>
+                    Get useful suggestions to improve
+                    your resume and job readiness.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        © 2026 ResuMate AI. Smart Resume Analysis Platform.
+    </footer>
+
+    <script>
+
+        const resumeInput = document.getElementById("resume");
+        const dropArea = document.getElementById("dropArea");
+        const fileInfo = document.getElementById("fileInfo");
+        const fileName = document.getElementById("fileName");
+        const removeFile = document.getElementById("removeFile");
+        const uploadForm = document.getElementById("uploadForm");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+        const errorMessage = document.getElementById("errorMessage");
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = "block";
+        }
+
+        function clearError() {
+            errorMessage.textContent = "";
+            errorMessage.style.display = "none";
+        }
+
+        function validateFile(file) {
+
+            clearError();
+
+            if (!file) {
+                return false;
+            }
+
+            const isPDF =
+                file.type === "application/pdf" ||
+                file.name.toLowerCase().endsWith(".pdf");
+
+            if (!isPDF) {
+                showError("Please upload a PDF file only.");
+                resumeInput.value = "";
+                fileInfo.style.display = "none";
+                return false;
+            }
+
+            if (file.size === 0) {
+                showError("The selected file is empty. Please choose another PDF.");
+                resumeInput.value = "";
+                fileInfo.style.display = "none";
+                return false;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                showError("File size must be less than 10 MB.");
+                resumeInput.value = "";
+                fileInfo.style.display = "none";
+                return false;
+            }
+
+            fileName.innerHTML =
+                '<i class="fas fa-file-pdf"></i> ' +
+                file.name;
+
+            fileInfo.style.display = "flex";
+
+            return true;
+        }
+
+        resumeInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (file) {
+                validateFile(file);
+            }
+
+        });
+
+        // Drag and drop
+        dropArea.addEventListener("dragover", function (event) {
+            event.preventDefault();
+            dropArea.classList.add("dragover");
+        });
+
+        dropArea.addEventListener("dragleave", function () {
+            dropArea.classList.remove("dragover");
+        });
+
+        dropArea.addEventListener("drop", function (event) {
+
+            event.preventDefault();
+
+            dropArea.classList.remove("dragover");
+
+            const file = event.dataTransfer.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+
+            resumeInput.files = dataTransfer.files;
+
+            validateFile(file);
+
+        });
+
+        // Remove selected file
+        removeFile.addEventListener("click", function () {
+
+            resumeInput.value = "";
+            fileInfo.style.display = "none";
+
+            clearError();
+
+        });
+
+        // Form submission
+        uploadForm.addEventListener("submit", function (event) {
+
+            clearError();
+
+            const file = resumeInput.files[0];
+
+            if (!file || !validateFile(file)) {
+
+                event.preventDefault();
+
+                if (!file) {
+                    showError("Please select a PDF resume before analyzing.");
+                }
+
+                return;
+            }
+
+            analyzeBtn.disabled = true;
+
+            analyzeBtn.innerHTML =
+                '<i class="fas fa-spinner fa-spin"></i> Analyzing Resume...';
+
+        });
+
+    </script>
+
+</body>
+</html>
